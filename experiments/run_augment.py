@@ -1,4 +1,4 @@
-"""Exercise 3: baseline CNN trained with data augmentation (training images only)."""
+"""Exercise 3: baseline CNN trained with data augmentation."""
 from torch import nn
 
 from src import config
@@ -15,12 +15,11 @@ def main():
     set_seed(config.SEED)
     train_loader, train_eval_loader, val_loader, test_loader = get_loaders(augment=True)
 
-    model = CNN()                      # unchanged baseline architecture
+    model = CNN()                     
     num_params = count_parameters(model)
     model, history = fit(model, train_loader, val_loader)
 
-    # Final evaluation of the best-validation checkpoint.
-    # Training accuracy is measured on clean (unaugmented) training images.
+
     criterion = nn.CrossEntropyLoss()
     train_loss, train_acc = evaluate(model, train_eval_loader, criterion, config.DEVICE)
     val_loss, val_acc = evaluate(model, val_loader, criterion, config.DEVICE)
