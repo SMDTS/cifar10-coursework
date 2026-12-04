@@ -104,8 +104,6 @@ never used for training, tuning or model selection, and Exercise 4 uses the vali
 2. Select **Runtime → Change runtime type → T4 GPU**.
 3. Select **Runtime → Run all**. CIFAR-10 (about 170 MB) downloads automatically.
 
-Each notebook saves its metrics, tables and figures to a `results/` folder in its working
-directory.
 
 ### Script-based version
 
@@ -126,8 +124,7 @@ python -m experiments.compare_regularisation
 python -m experiments.compare_capacity
 ```
 
-Run the commands from the repository root. A GPU is strongly recommended; on a CPU, each model
-takes hours to train.
+Run the commands from the repository root.
 
 ## Requirements
 
