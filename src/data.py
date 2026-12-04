@@ -7,13 +7,13 @@ from src import config
 
 
 def get_transforms(augment: bool = False):
-    """Return the image transform; augmentation is for training images only."""
+    
     normalize = transforms.Normalize(config.CIFAR10_MEAN, config.CIFAR10_STD)
     if augment:
         return transforms.Compose([
-            transforms.RandomCrop(32, padding=4),     # small translations
+            transforms.RandomCrop(32, padding=4),     
             transforms.RandomHorizontalFlip(),
-            transforms.RandomRotation(10),            # small rotations
+            transforms.RandomRotation(10),            
             transforms.ToTensor(),
             normalize,
         ])

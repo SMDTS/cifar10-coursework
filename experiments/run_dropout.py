@@ -1,27 +1,24 @@
-"""<Exercise N>: <short description>."""
 from torch import nn
 
 from src import config
 from src.data import get_loaders
-from src.models.cnn_dropout import CNNDropout                   # CHANGE: import your model
+from src.models.cnn_dropout import CNNDropout                  
 from src.train import evaluate, fit, set_seed
 from src.utils import count_parameters, plot_loss_curves, plot_training_curves, save_results
 
-EXPERIMENT_NAME = "cnn_dropout"                           # CHANGE
-PLOT_TITLE = "CNN + dropout: training vs validation loss"                               # CHANGE
-AUGMENT = False                                    # CHANGE (True only for augmentation)
+EXPERIMENT_NAME = "cnn_dropout"                           
+PLOT_TITLE = "CNN + dropout: training vs validation loss"                              
+AUGMENT = False                                    
 
 
 def main():
     set_seed(config.SEED)
     train_loader, train_eval_loader, val_loader, test_loader = get_loaders(augment=AUGMENT)
 
-    model = CNNDropout()                                # CHANGE: your model class
+    model = CNNDropout()                                
     num_params = count_parameters(model)
     model, history = fit(model, train_loader, val_loader)
 
-    # Final evaluation of the best-validation checkpoint.
-    # Training accuracy is measured on clean (unaugmented) training images.
     criterion = nn.CrossEntropyLoss()
     train_loss, train_acc = evaluate(model, train_eval_loader, criterion, config.DEVICE)
     val_loss, val_acc = evaluate(model, val_loader, criterion, config.DEVICE)

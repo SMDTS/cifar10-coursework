@@ -1,22 +1,21 @@
-"""<Exercise N>: <short description>."""
 from torch import nn
 
 from src import config
 from src.data import get_loaders
-from src.models.mlp import MLP                     # CHANGE: import your model
+from src.models.mlp import MLP                     
 from src.train import evaluate, fit, set_seed
 from src.utils import count_parameters, plot_loss_curves, save_results
 
-EXPERIMENT_NAME = "mlp"                            # CHANGE
-PLOT_TITLE = "MLP: training vs validation loss"    # CHANGE
-AUGMENT = False                                    # CHANGE (True only for augmentation)
+EXPERIMENT_NAME = "mlp"                            
+PLOT_TITLE = "MLP: training vs validation loss"    
+AUGMENT = False                                    
 
 
 def main():
     set_seed(config.SEED)
     train_loader, train_eval_loader, val_loader, test_loader = get_loaders(augment=AUGMENT)
 
-    model = MLP()                                  # CHANGE: your model class
+    model = MLP()                                  
     num_params = count_parameters(model)
     model, history = fit(model, train_loader, val_loader)
 
